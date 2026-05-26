@@ -1,57 +1,393 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="index.css">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>TaskFlow Dashboard</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="index.css"
+  />
+
 </head>
+
 <body>
 
-    <div class="todo-container">
+  <div class="app">
 
-        <h1>✨ Task Manager</h1>
+    <!-- Sidebar -->
 
-        <p class="subtitle">
-            Organize your work, study, personal goals, and daily tasks.
-        </p>
+    <aside class="sidebar">
 
-        <div class="input-group">
+      <h2>TaskFlow</h2>
 
-            <input
-                type="text"
-                placeholder="Enter a task..."
-                class="js-todoname"
-            >
+      <ul>
 
-            <input
-                type="date"
-                class="js-due-date"
-            >
+        <li class="active">
+          Dashboard
+        </li>
 
-            <button onclick="Addtodo()">
-                Add Task
-            </button>
+        <li>
+          📚 Study Board
+        </li>
+
+        <li>
+          💼 Work Board
+        </li>
+
+        <li>
+          🏠 Personal Board
+        </li>
+
+        <li>
+          🎯 Goals Board
+        </li>
+
+      </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+      <!-- Header -->
+
+      <header class="header">
+
+        <div>
+
+          <h1>
+            Welcome Back 👋
+          </h1>
+
+          <p>
+            Organize your tasks efficiently.
+          </p>
 
         </div>
 
-        <div class="js-todo-list todo-list">
+        <div class="header-actions">
 
-            <div class="empty-state">
-                <h3>No Tasks Yet 🚀</h3>
-                <p>Add your first task and start being productive.</p>
-            </div>
+          <button
+            id="exportBtn"
+            class="export-btn"
+          >
+            Export CSV
+          </button>
+
+          <button
+            id="themeToggle"
+            class="theme-btn"
+          >
+            🌙
+          </button>
 
         </div>
+
+      </header>
+
+      <!-- Stats -->
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+
+          <h2 id="totalTasks">
+            0
+          </h2>
+
+          <p>
+            Total Tasks
+          </p>
+
+        </div>
+
+        <div class="stat-card">
+
+          <h2 id="completedTasks">
+            0
+          </h2>
+
+          <p>
+            Completed
+          </p>
+
+        </div>
+
+        <div class="stat-card">
+
+          <h2 id="pendingTasks">
+            0
+          </h2>
+
+          <p>
+            Pending
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- Progress -->
+
+      <section class="progress-container">
+
+        <div class="progress-header">
+
+          <span>
+            Progress
+          </span>
+
+          <span id="progressPercent">
+            0%
+          </span>
+
+        </div>
+
+        <div class="progress-bar">
+
+          <div id="progressFill">
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Add Task -->
+
+      <section class="add-task-card">
+
+        <h2>
+          Create New Task
+        </h2>
+
+        <div class="task-form">
+
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter task..."
+          />
+
+          <input
+            type="date"
+            id="dueDate"
+          />
+
+          <select id="priority">
+
+            <option value="Low">
+              Low Priority
+            </option>
+
+            <option value="Medium">
+              Medium Priority
+            </option>
+
+            <option value="High">
+              High Priority
+            </option>
+
+          </select>
+
+          <select id="category">
+
+            <option value="Study">
+              Study
+            </option>
+
+            <option value="Work">
+              Work
+            </option>
+
+            <option value="Personal">
+              Personal
+            </option>
+
+            <option value="Goals">
+              Goals
+            </option>
+
+          </select>
+
+          <button id="addBtn">
+            Add Task
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- Toolbar -->
+
+      <section class="toolbar">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search tasks..."
+        />
+
+        <select id="filterSelect">
+
+          <option value="all">
+            All Tasks
+          </option>
+
+          <option value="active">
+            Active
+          </option>
+
+          <option value="completed">
+            Completed
+          </option>
+
+        </select>
+
+        <select id="sortSelect">
+
+          <option value="latest">
+            Latest
+          </option>
+
+          <option value="date">
+            Due Date
+          </option>
+
+          <option value="priority">
+            Priority
+          </option>
+
+        </select>
+
+      </section>
+
+      <!-- Task List -->
+
+      <section
+        id="taskList"
+        class="task-list"
+      >
+      </section>
+
+      <!-- Analytics -->
+
+      <section class="analytics">
+
+        <div class="chart-card">
+
+          <h3>
+            Completed vs Pending
+          </h3>
+
+          <canvas
+            id="taskStatusChart"
+          >
+          </canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+          <h3>
+            Tasks by Category
+          </h3>
+
+          <canvas
+            id="categoryChart"
+          >
+          </canvas>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Edit Modal -->
+
+  <div
+    id="editModal"
+    class="modal"
+  >
+
+    <div class="modal-content">
+
+      <h2>
+        Edit Task
+      </h2>
+
+      <input
+        type="text"
+        id="editTaskInput"
+      />
+
+      <div class="modal-actions">
+
+        <button
+          id="saveEditBtn"
+        >
+          Save
+        </button>
+
+        <button
+          id="cancelEditBtn"
+        >
+          Cancel
+        </button>
+
+      </div>
 
     </div>
 
-    <script src="index.js"></script>
+  </div>
+
+  <!-- Toast -->
+
+  <div id="toast">
+
+  </div>
+
+  <!-- Drag & Drop -->
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+  <!-- Charts -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Main JS -->
+
+  <script src="index.js"></script>
 
 </body>
+
 </html>
