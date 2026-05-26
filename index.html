@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="todo-container">
+
+        <h1>✨ Task Manager</h1>
+
+        <p class="subtitle">
+            Organize your work, study, personal goals, and daily tasks.
+        </p>
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                placeholder="Enter a task..."
+                class="js-todoname"
+            >
+
+            <input
+                type="date"
+                class="js-due-date"
+            >
+
+            <button onclick="Addtodo()">
+                Add Task
+            </button>
+
+        </div>
+
+        <div class="js-todo-list todo-list">
+
+            <div class="empty-state">
+                <h3>No Tasks Yet 🚀</h3>
+                <p>Add your first task and start being productive.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="index.js"></script>
+
+</body>
+</html>

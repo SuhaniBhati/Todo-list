@@ -1,0 +1,159 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+}
+
+.todo-container{
+    width:100%;
+    max-width:700px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#333;
+    margin-bottom:8px;
+    font-size:clamp(2rem,5vw,2.8rem);
+}
+
+.subtitle{
+    text-align:center;
+    color:#777;
+    margin-bottom:25px;
+}
+
+.input-group{
+    display:grid;
+    grid-template-columns:2fr 1fr auto;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.input-group input{
+    padding:14px;
+    border:2px solid #e5e7eb;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    border-color:#667eea;
+}
+
+.input-group button{
+    background:#667eea;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:14px 20px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.input-group button:hover{
+    background:#4f5dd8;
+    transform:translateY(-2px);
+}
+
+.todo-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.todo-item{
+    background:#f8fafc;
+    border-left:6px solid #667eea;
+    padding:15px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    transition:0.3s;
+}
+
+.todo-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.task-info h3{
+    color:#222;
+    margin-bottom:6px;
+}
+
+.task-info p{
+    color:#666;
+    font-size:14px;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:10px 16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+.empty-state{
+    text-align:center;
+    color:#888;
+    padding:30px;
+    border:2px dashed #ddd;
+    border-radius:12px;
+}
+
+@media(max-width:768px){
+
+    .todo-container{
+        padding:20px;
+    }
+
+    .input-group{
+        grid-template-columns:1fr;
+    }
+
+    .todo-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .delete-btn{
+        width:100%;
+    }
+    .todo-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+   }
+}
